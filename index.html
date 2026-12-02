@@ -100,9 +100,9 @@ function search(song) {
   return fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=15&country=US`)
     .then(r => r.json())
     .then(({ results = [] }) => {
-      const t = norm(song.title.replace(/\(.*?\)/g, "")).replace(/ /g, ""), a = norm(song.artist).split(" ")[0];
+      const t = norm(song.title.replace(/\(.*?\)/g, "")).replace(/ /g, ""), a = ` ${norm(song.artist).replace(/^the /, "")} `;
       const alt = /\b(live|remix|version|acoustic|instrumental|karaoke|sped|slowed|demo|edit|mix)\b/;
-      const ok = results.filter(r => r.previewUrl && norm(r.artistName).includes(a))
+      const ok = results.filter(r => r.previewUrl && ` ${norm(r.artistName)} `.includes(a)) // whole artist name, so "The Chainsmokers" never matches "The Beatles"
         .map(r => ({ r, n: norm(r.trackName).replace(/ /g, ""), raw: norm(r.trackName), d: r.releaseDate || "9999" }))
         .sort((x, y) => x.d.localeCompare(y.d)); // earliest release = the original, not a re-recording
       const pick = f => ok.find(f)?.r;
