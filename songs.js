@@ -1,17 +1,17 @@
-// [title, artist, release year]. Years are the original single/album release.
+// [title, artist, release year, iTunes trackId (optional)]. Years are the original single/album release.
 // Songs with ambiguous years (e.g. re-released or regional releases) are left out.
 window.SONGS = [
   // 2008
-  ["Viva la Vida", "Coldplay", 2008],
+  ["Viva la Vida", "Coldplay", 2008, 1122773680],
   ["Poker Face", "Lady Gaga", 2008],
-  ["Just Dance", "Lady Gaga", 2008],
-  ["I Kissed a Girl", "Katy Perry", 2008],
-  ["Sex on Fire", "Kings of Leon", 2008],
-  ["Use Somebody", "Kings of Leon", 2008],
-  ["Single Ladies (Put a Ring on It)", "Beyoncé", 2008],
+  ["Just Dance", "Lady Gaga", 2008, 1452677864],
+  ["I Kissed a Girl", "Katy Perry", 2008, 715891620],
+  ["Sex on Fire", "Kings of Leon", 2008, 290303003],
+  ["Use Somebody", "Kings of Leon", 2008, 290303018],
+  ["Single Ladies (Put a Ring on It)", "Beyoncé", 2008, 296016899],
   ["Disturbia", "Rihanna", 2008],
-  ["Lollipop", "Lil Wayne", 2008],
-  ["Love Story", "Taylor Swift", 2008],
+  ["Lollipop", "Lil Wayne", 2008, 1440738657],
+  ["Love Story", "Taylor Swift", 2008, 1440924808],
   ["Mercy", "Duffy", 2008],
   ["Chasing Pavements", "Adele", 2008],
   ["Human", "The Killers", 2008],
@@ -241,7 +241,6 @@ window.SONGS = [
   ["vampire", "Olivia Rodrigo", 2023],
   ["Paint The Town Red", "Doja Cat", 2023],
   ["Last Night", "Morgan Wallen", 2023],
-  ["Fast Car", "Luke Combs", 2023],
   ["What Was I Made For?", "Billie Eilish", 2023],
   ["Dance The Night", "Dua Lipa", 2023],
   ["Rich Men North of Richmond", "Oliver Anthony", 2023],
