@@ -143,6 +143,7 @@ function start(mode) {
   }
   state.placed = [{ ...state.anchor, res: "anchor" }];
   state.picks = [];
+  state.last = null;
   $("end").hidden = true;
   next();
 }
@@ -179,6 +180,7 @@ function place(gap, silent) {
   let at = state.placed.findIndex(p => p.year > s.year);
   if (ok) at = gap; else if (at < 0) at = state.placed.length;
   state.placed.splice(at, 0, { ...s, res: ok ? "good" : "bad", fresh: !silent });
+  state.last = { ...s, ok };
   if (silent) return;
   audio.pause();
   const done = state.mode === "daily" ? state.results.length >= DAILY_ROUNDS : state.lives <= 0;
@@ -226,7 +228,7 @@ function renderNow() {
   if (!s) { now.hidden = true; return; }
   now.hidden = false;
   now.innerHTML = `<button class="play" id="play" disabled aria-label="Play preview">…</button>
-    <div style="min-width:0;flex:1"><div class="t">${esc(s.title)}</div><div class="a">${esc(s.artist)}</div>
+    <div style="min-width:0;flex:1"><div class="t">Mystery song #${state.results.length + 1}</div><div class="a">${state.last ? `Last one: ${esc(state.last.title)} — ${esc(state.last.artist)} (${state.last.year}) ${state.last.ok ? "✓" : "✗"}` : "Title and artist are revealed once you place it."}</div>
     <div class="hint" id="hint">Loading preview…</div><div class="bar"><i id="prog"></i></div></div>`;
   const id = s.id;
   lookup(s).then(({ preview }) => {
