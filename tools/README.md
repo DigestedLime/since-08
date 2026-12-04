@@ -8,4 +8,4 @@ Pipeline for growing `songs.js` past the hand-picked list:
 4. `data/candidates.json`: merged, deduped list (596 songs, 2008–2026)
 5. `resolve.mjs`: pins each song to one iTunes trackId (exact artist and title, no remix/live/cover/version, earliest release). Songs whose iTunes year disagrees with the listed year get dropped. Resumable: progress is saved in `data/resolved.json`.
 
-TODO: finish the `resolve.mjs` run (about 30 min, because iTunes is rate-limited), then regenerate `songs.js` from songs that resolved with matching years.
+Re-run: `node resolve.mjs` (resumable), then `python3 build_songs.py`.
