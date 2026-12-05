@@ -33,6 +33,10 @@ YEAR = {
     "Lose Control|Teddy Swims": 2023,
     "Wildflower|Billie Eilish": 2024,
     "Ordinary|Alex Warren": 2025, "So Easy (To Fall in Love)|Olivia Dean": 2025, "Opalite|Taylor Swift": 2025,
+    # Recovered later through the artist-catalog fallback (tools/resolve_missing.mjs):
+    "Knock You Down|Keri Hilson": 2009, "Imma Be|The Black Eyed Peas": 2009, "S&M|Rihanna": 2010,
+    "Everybody Talks|Neon Trees": 2011, "Take Care|Drake": 2011, "The Box|Roddy Ricch": 2019,
+    "ABCDEFU|Gayle": 2021,
 }
 # Deliberately left out: released before 2008 (Electric Feel, Paper Planes, No Air,
 # Nothing Compares 2 U), iTunes matched the wrong track (Shabang), year unverified (Pink Clouding).
