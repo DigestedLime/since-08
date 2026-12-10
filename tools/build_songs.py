@@ -40,6 +40,24 @@ YEAR = {
 }
 # Deliberately left out: released before 2008 (Electric Feel, Paper Planes, No Air,
 # Nothing Compares 2 U), iTunes matched the wrong track (Shabang), year unverified (Pink Clouding).
+# Found by hand when the resolver couldn't match them (tools/README.md has the details):
+# renamed artists, censored or extra-long official titles, deluxe-only bonus tracks.
+# key: (display title, display artist, year, iTunes trackId)
+MANUAL = {
+    "Waka Waka (This Time for Africa)|Shakira": ("Waka Waka (This Time for Africa)", "Shakira", 2010, 371784883),
+    "Mask Off|Future": ("Mask Off", "Future", 2017, 1205692004),
+    "Sunflower|Post Malone": ("Sunflower", "Post Malone", 2018, 1445949267),
+    "Live Your Life|T.I.": ("Live Your Life", "T.I.", 2008, 1258981727),
+    "Need You Now|Lady Antebellum": ("Need You Now", "Lady A", 2009, 721253705),
+    "Fuckin' Perfect|P!nk": ("F**kin' Perfect", "P!nk", 2010, 407367055),
+    "The Motto|Drake": ("The Motto", "Drake", 2011, 1440643139),
+    "My Ex's Best Friend|Machine Gun Kelly": ("My Ex's Best Friend", "mgk", 2020, 1526411933),
+    "Norman Fucking Rockwell|Lana Del Rey": ("Norman F***ing Rockwell", "Lana Del Rey", 2019, 1474669065),
+    "Cups (When I'm Gone)|Anna Kendrick": ("Cups (When I'm Gone)", "Anna Kendrick", 2013, 1440662586),
+}
+for k, (t, a, y, tid) in MANUAL.items():
+    assert k in res, k
+    res[k] = {**res[k], "title": t, "artist": a, "year": y, "itunes_year": y, "trackId": tid}
 for k, y in YEAR.items():
     assert k in res, k
     res[k] = {**res[k], "year": y, "itunes_year": y}
