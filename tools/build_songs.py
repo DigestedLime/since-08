@@ -67,7 +67,7 @@ MISLEADING = {
     # 1970s acts whose comeback songs would read as their classic era:
     "I Still Have Faith in You|ABBA", "Don't Shut Me Down|ABBA",
 }
-# Country is kept to a few huge hits: a Billboard year-end top 10, or a crossover megastar.
+# Country is kept to a few huge hits: a Billboard year-end top 5, or a crossover megastar.
 # Genres come from iTunes (data/genres.json); it files early Taylor Swift albums under country.
 import re
 genres = json.load(open(os.path.join(here, "data/genres.json")))
@@ -77,7 +77,7 @@ def best_rank(v):
     return min(ranks) if ranks else None
 for k in [k for k, v in res.items() if v.get("trackId") and "country" in genres.get(str(v["trackId"]), "").lower()]:
     v = res[k]
-    if v["artist"] not in COUNTRY_OK_ARTISTS and not (best_rank(v) or 99) <= 10:
+    if v["artist"] not in COUNTRY_OK_ARTISTS and not (best_rank(v) or 99) <= 5:
         res.pop(k)
 # No Taylor Swift after The Tortured Poets Department (April 2024).
 for k in [k for k, v in res.items() if v["artist"] == "Taylor Swift" and v["year"] > 2024]:
@@ -117,3 +117,12 @@ open(os.path.join(here, "../songs.js"), "w").write("\n".join(lines) + "\n")
 dropped = [v for v in res.values() if v not in keep]
 print(f"{len(keep)} songs kept, {len(dropped)} dropped (no clean track, year mismatch, or duplicate)")
 print(sorted(collections.Counter(v["year"] for v in keep).items()))
+
+# Stamp index.html with a hash of the song list, so browsers fetch the new list
+# after every rebuild instead of a cached old one.
+import hashlib
+songs_js = open(os.path.join(here, "../songs.js"), "rb").read()
+index = os.path.join(here, "../index.html")
+page = open(index).read()
+page = re.sub(r'src="songs\.js(\?v=[0-9a-f]+)?"', f'src="songs.js?v={hashlib.sha1(songs_js).hexdigest()[:10]}"', page)
+open(index, "w").write(page)
