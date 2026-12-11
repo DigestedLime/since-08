@@ -536,8 +536,6 @@ window.SONGS = [
   ["Manchild", "Sabrina Carpenter", 2025, 1819377511],
   ["30 for 30", "SZA", 2025, 1796270267],
   ["Dracula", "Tame Impala", 2025, 1842444457],
-  ["Opalite", "Taylor Swift", 2025, 6814997409],
-  ["The Fate of Ophelia", "Taylor Swift", 2025, 6814997402],
   // 2026
   ["Nicole Kidman", "Adéla", 2026, 6807192825],
   ["Hate That I Made You Love Me", "Ariana Grande", 2026, 6763656725],
@@ -565,8 +563,4 @@ window.SONGS = [
   ["Stupid Song", "Olivia Rodrigo", 2026, 6801305319],
   ["The Cure", "Olivia Rodrigo", 2026, 6779097756],
   ["Housewife", "Tate McRae", 2026, 6822497774],
-  ["Babylon", "Taylor Swift", 2026, 6814996163],
-  ["Cleveland!", "Taylor Swift", 2026, 6814996161],
-  ["I Knew It, I Knew You", "Taylor Swift", 2026, 6775527443],
-  ["Patient Zero", "Taylor Swift", 2026, 6814997425],
 ];

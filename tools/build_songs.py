@@ -79,6 +79,9 @@ for k in [k for k, v in res.items() if v.get("trackId") and "country" in genres.
     v = res[k]
     if v["artist"] not in COUNTRY_OK_ARTISTS and not (best_rank(v) or 99) <= 10:
         res.pop(k)
+# No Taylor Swift after The Tortured Poets Department (April 2024).
+for k in [k for k, v in res.items() if v["artist"] == "Taylor Swift" and v["year"] > 2024]:
+    res.pop(k)
 for k in MISLEADING:
     assert k in res, k
     res.pop(k)
