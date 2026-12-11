@@ -64,10 +64,21 @@ for k, y in YEAR.items():
 # Songs whose release year would mislead players.
 MISLEADING = {
     "Now and Then|The Beatles",  # 1970s Lennon demo, only finished and released in 2023
-    "Anxiety|Doechii",           # released 2019, only became a hit in 2025
     # 1970s acts whose comeback songs would read as their classic era:
     "I Still Have Faith in You|ABBA", "Don't Shut Me Down|ABBA",
 }
+# Country is kept to a few huge hits: a Billboard year-end top 10, or a crossover megastar.
+# Genres come from iTunes (data/genres.json); it files early Taylor Swift albums under country.
+import re
+genres = json.load(open(os.path.join(here, "data/genres.json")))
+COUNTRY_OK_ARTISTS = {"Taylor Swift", "Beyoncé"}
+def best_rank(v):
+    ranks = [int(m.group(1)) for src in v.get("sources", []) for m in [re.search(r"billboard-\d+-#(\d+)", src)] if m]
+    return min(ranks) if ranks else None
+for k in [k for k, v in res.items() if v.get("trackId") and "country" in genres.get(str(v["trackId"]), "").lower()]:
+    v = res[k]
+    if v["artist"] not in COUNTRY_OK_ARTISTS and not (best_rank(v) or 99) <= 10:
+        res.pop(k)
 for k in MISLEADING:
     assert k in res, k
     res.pop(k)
