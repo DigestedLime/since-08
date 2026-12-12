@@ -67,6 +67,18 @@ MISLEADING = {
     # 1970s acts whose comeback songs would read as their classic era:
     "I Still Have Faith in You|ABBA", "Don't Shut Me Down|ABBA",
 }
+# Grammy nominees that never really charted: great songs, but most players won't know them.
+# The full list, with listening links, is in tools/REMOVED.md.
+CRITICS_PICKS = {
+    "Pretty Wings|Maxwell", "The Cave|Mumford", "Beg, Steal or Borrow|Ray LaMontagne", "Holocene|Bon Iver",
+    "Really Love|D'Angelo", "4:44|Jay-Z", "The Story of O.J.|Jay-Z", "The Joke|Brandi Carlile",
+    "Colors|Black Pumas", "Hard Place|H.E.R.", "Hey, Ma|Bon Iver", "A Beautiful Noise|Alicia Keys",
+    "Black Parade|Beyoncé", "I Can't Breathe|H.E.R.", "Fight for You|H.E.R.", "Good Morning Gorgeous|Mary J. Blige",
+    "Right on Time|Brandi Carlile", "You and Me on the Rock|Brandi Carlile", "God Did|DJ Khaled",
+    "Just Like That|Bonnie Raitt", "The Heart Part 5|Kendrick Lamar", "Not Strong Enough|Boygenius",
+    "On My Mama|Victoria Monét", "Berghain|Rosalía",
+}
+MISLEADING |= CRITICS_PICKS
 # Country is kept to a few huge hits: a Billboard year-end top 5, or a crossover megastar.
 # Genres come from iTunes (data/genres.json); it files early Taylor Swift albums under country.
 import re
