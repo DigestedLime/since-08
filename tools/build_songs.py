@@ -118,11 +118,12 @@ dropped = [v for v in res.values() if v not in keep]
 print(f"{len(keep)} songs kept, {len(dropped)} dropped (no clean track, year mismatch, or duplicate)")
 print(sorted(collections.Counter(v["year"] for v in keep).items()))
 
-# Stamp index.html with a hash of the song list, so browsers fetch the new list
+# Stamp both games' pages with a hash of the song list, so browsers fetch the new list
 # after every rebuild instead of a cached old one.
 import hashlib
 songs_js = open(os.path.join(here, "../songs.js"), "rb").read()
-index = os.path.join(here, "../index.html")
-page = open(index).read()
-page = re.sub(r'src="songs\.js(\?v=[0-9a-f]+)?"', f'src="songs.js?v={hashlib.sha1(songs_js).hexdigest()[:10]}"', page)
-open(index, "w").write(page)
+for name in ("index.html", "guess.html"):  # the timeline game and Earworm '08 share songs.js
+    page_path = os.path.join(here, "..", name)
+    page = open(page_path).read()
+    page = re.sub(r'src="songs\.js(\?v=[0-9a-f]+)?"', f'src="songs.js?v={hashlib.sha1(songs_js).hexdigest()[:10]}"', page)
+    open(page_path, "w").write(page)
